@@ -8,14 +8,30 @@ class Flight{
         int planeCapacity;
         int reservedSeats;
     public:
-        Flight(void){planeId ="FL-000"; planeCapacity = 150; reservedSeats =0;};
+        Flight(void){
+            planeId ="FL-000";
+            planeCapacity = 150; 
+            reservedSeats =0;
+        };
         ~Flight(void){};
         void setPlaneDetails(string planeId, int planeCapacity){
             this->planeId  = planeId;
             this->planeCapacity = planeCapacity;
         };
-        void setReservedSeats(int reservedSeats){
-            this->reservedSeats = reservedSeats;
+        int setReservedSeats(int reservedSeats){
+            int seats = getPlaneCapacity();
+            seats += reservedSeats;
+            double planeThreshold = (reservedSeats * 100)/ seats;
+            if (reservedSeats <0){
+                this->reservedSeats = 0;
+                return -1;
+            }else if (planeThreshold < 105){
+                this->reservedSeats += reservedSeats;
+                return planeThreshold;
+            }else{
+                return planeThreshold;
+            };
+
         };
         string getPlaneId(){
             return planeId;
@@ -38,14 +54,16 @@ class Flight{
 int main(){
     Flight myFlight;
     string id = "FL-0987";
-    int capacity = 100;
-    int reserved = 68;
+    int capacity = 150;
+    int reserved = 190;
 
     myFlight.setPlaneDetails(id, capacity);
-    myFlight.setReservedSeats(reserved);
-
-    cout<<myFlight.status()<<endl;
-
+    //myFlight.setReservedSeats(reserved);
+    if (myFlight.setReservedSeats(reserved) > 105 && myFlight.setReservedSeats(reserved) < 0 ){
+        cout<<"cannot reserve"<<endl;
+    }else{
+        cout<<myFlight.status()<<endl;
+    };
 
     return 0;
 }
